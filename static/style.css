@@ -1,0 +1,209 @@
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+
+/* Body */
+
+body{
+background:#f5f7fb;
+color:#333;
+line-height:1.6;
+}
+
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:20px;
+font-weight:600;
+color:#2563eb;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#2563eb;
+}
+
+
+/* Page Container */
+
+.page{
+padding:80px 20px;
+max-width:900px;
+margin:auto;
+}
+
+
+/* Card Style (Used in Risk page & AI chat) */
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+margin-top:30px;
+}
+
+
+/* Input fields */
+
+input{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:6px;
+margin-top:10px;
+margin-bottom:20px;
+font-size:14px;
+}
+
+
+/* Buttons */
+
+button{
+padding:12px 20px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+transition:0.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+
+/* Primary Button Link */
+
+.btn{
+display:inline-block;
+padding:12px 20px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:6px;
+margin-top:20px;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+
+/* Result Card */
+
+.result{
+margin-top:25px;
+padding:20px;
+background:#f9fafc;
+border-left:4px solid #2563eb;
+border-radius:8px;
+}
+
+
+/* Risk Meter */
+
+.meter{
+width:100%;
+height:20px;
+background:#e5e7eb;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+#risk-fill{
+height:100%;
+width:0%;
+background:green;
+transition:0.6s;
+}
+
+#risk-text{
+margin-top:10px;
+font-weight:600;
+}
+
+
+/* AI Chat Assistant */
+
+#ai-assistant{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#2563eb;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+animation:float 3s infinite;
+}
+
+/* Floating animation */
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+
+/* Footer */
+
+footer{
+margin-top:80px;
+padding:30px;
+text-align:center;
+background:white;
+border-top:1px solid #eee;
+font-size:14px;
+}

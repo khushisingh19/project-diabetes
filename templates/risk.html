@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Diabetes Risk Assessment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+body{
+font-family:'Inter',sans-serif;
+margin:0;
+background:#f4f6fb;
+}
+
+/* Navbar */
+
+.navbar{
+height:60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-weight:600;
+color:#1e3a8a;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#1f2937;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:#2563eb;
+}
+
+/* Container */
+
+.container{
+max-width:900px;
+margin:60px auto;
+background:white;
+padding:40px;
+border-radius:18px;
+box-shadow:0 20px 60px rgba(0,0,0,0.1);
+}
+
+h1{
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#666;
+margin-bottom:30px;
+}
+
+/* Form */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+input{
+padding:12px;
+border-radius:8px;
+border:1px solid #d1d5db;
+width:100%;
+}
+
+button{
+margin-top:25px;
+padding:14px;
+width:100%;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e40af;
+}
+
+/* Risk Meter */
+
+.meter-section{
+margin-top:40px;
+text-align:center;
+}
+
+.meter{
+width:100%;
+height:25px;
+background:#e5e7eb;
+border-radius:30px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.meter-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,green,yellow,red);
+transition:width 1s;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+font-weight:500;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="logo">AI Diabetes Platform</div>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="/risk">Risk Assessment</a>
+<a href="/about">About</a>
+</div>
+</nav>
+
+<div class="container">
+
+<h1>Diabetes Risk Assessment</h1>
+<p class="subtitle">Enter your health indicators to estimate your diabetes risk.</p>
+
+<div class="form-grid">
+
+<input type="number" id="glucose" placeholder="Glucose Level (mg/dL)">
+<input type="number" id="bp" placeholder="Blood Pressure">
+
+<input type="number" id="bmi" placeholder="BMI">
+<input type="number" id="age" placeholder="Age">
+
+</div>
+
+<button onclick="calculateRisk()">Calculate Risk</button>
+
+<div class="meter-section">
+
+<h3>Risk Score Meter</h3>
+
+<div class="meter">
+<div class="meter-fill" id="meter-fill"></div>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function calculateRisk(){
+
+let glucose = document.getElementById("glucose").value;
+let bp = document.getElementById("bp").value;
+let bmi = document.getElementById("bmi").value;
+let age = document.getElementById("age").value;
+
+let score = 0;
+
+if(glucose > 140) score += 40;
+if(bp > 130) score += 20;
+if(bmi > 30) score += 20;
+if(age > 45) score += 20;
+
+let meter = document.getElementById("meter-fill");
+meter.style.width = score + "%";
+
+let result = document.getElementById("result");
+
+if(score < 40){
+result.innerHTML = "✅ Low Risk";
+}
+else if(score < 70){
+result.innerHTML = "⚠ Moderate Risk";
+}
+else{
+result.innerHTML = "🚨 High Risk";
+}
+
+}
+
+</script>
+
+</body>
+</html>
